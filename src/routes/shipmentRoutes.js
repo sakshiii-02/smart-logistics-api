@@ -53,5 +53,6 @@ const { shipmentIdParamsSchema, createShipmentBodySchema, updateStatusBodySchema
 
 router.get("/getAllshipments", authenticateToken, validateRequest({ query: shipmentListQuerySchema }), getAllShipments);
 router.post("/addNewShipment", authenticateToken, authorizeRole('admin'), validateRequest({ body: createShipmentBodySchema }), createShipment);
+router.patch("/shipments/:id/status", authenticateToken, authorizeRole('admin'), validateRequest({ params: shipmentIdParamsSchema, body: updateStatusBodySchema }), updateShipmentStatus);
 
 module.exports = router;

@@ -54,7 +54,28 @@ const createShipment = async (req, res) => {
     }
 };
 
+const updateShipmentStatus = async(req, res) =>{
+    try{
+        const { id } = req.validated.params;
+        const { status } = req.validated.body;
+        const userId = req.user.id;
+        const shipment = await shipmentModel.updateShipmentStatus(id, status, userId);
+
+        return res.status(200).json({
+            success: true,
+            message: "Shipment status updated successfully",
+            data: shipment
+        }); 
+    }catch(err){
+        return res.json({
+            error: err,
+            msg: err.message
+        })
+    }
+}
+
 module.exports = {
     getAllShipments,
-    createShipment
+    createShipment,
+    updateShipmentStatus
 };

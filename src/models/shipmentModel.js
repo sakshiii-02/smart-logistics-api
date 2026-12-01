@@ -51,7 +51,25 @@ const createNewShipments = async (trackingNumber, customerName) => {
     return result.rows[0];
 };
 
+const updateShipmentStatus = async (id, status, userId) => {
+    const query = `
+        UPDATE shipments
+        SET status = $1, updated_at = NOW(), updated_by = $3
+        WHERE id = $2
+        RETURNING
+            id,
+            tracking_number AS "trackingNumber",
+            customer_name AS "customerName",
+            status,
+            created_at AS "createdAt"
+    `;
+
+    const result = await db.query(query, [status, id, userId]);
+    return result.rows[0];
+};
+
 module.exports = {
     getAllShipments,
-    createNewShipments
+    createNewShipments,
+    updateShipmentStatus
 }
